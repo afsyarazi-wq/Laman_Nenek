@@ -116,8 +116,6 @@
   .queue-panel { background: var(--cream); display: flex; flex-direction: column; overflow: hidden; }
   .queue-top { padding: 10px 1.25rem; border-bottom: 1px solid #dde8df; background: var(--cream-dark); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
   .queue-top-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--green-dark); }
-  .btn-clear { padding: 6px 13px; border-radius: 8px; border: 1.5px solid #bdd4c2; background: #fff; font-size: 12px; font-weight: 500; color: var(--text-muted); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.12s; }
-  .btn-clear:active { background: #fdecea; border-color: #e88; color: #c44; }
   .queue-list { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; }
   .queue-list::-webkit-scrollbar { width: 4px; }
   .queue-list::-webkit-scrollbar-thumb { background: #c5d9c9; border-radius: 4px; }
@@ -126,8 +124,8 @@
   .empty-icon { font-size: 44px; opacity: 0.3; }
   .empty-text { font-size: 14px; text-align: center; line-height: 1.5; }
 
-  /* CUSTOMER BOX */
-  .customer-box { background: #fff; border-radius: var(--radius); border: 2px solid #dde8df; border-left-width: 4px; overflow: hidden; box-shadow: var(--shadow); animation: boxIn 0.22s ease; transition: opacity 0.3s, border-color 0.3s; }
+  /* CUSTOMER BOX - ADDED FLEX-SHRINK: 0 HERE */
+  .customer-box { background: #fff; border-radius: var(--radius); border: 2px solid #dde8df; border-left-width: 4px; overflow: hidden; box-shadow: var(--shadow); animation: boxIn 0.22s ease; transition: opacity 0.3s, border-color 0.3s; flex-shrink: 0; }
   .customer-box.all-done { opacity: 0.45; border-color: #c5d9c9; }
   @keyframes boxIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 
@@ -171,12 +169,14 @@
   .summary-body { overflow-y: auto; padding: 1.25rem 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
   .summary-body::-webkit-scrollbar { width: 4px; }
   .summary-body::-webkit-scrollbar-thumb { background: #c5d9c9; border-radius: 4px; }
-  .summary-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  
+  /* ADDED FLEX-SHRINK: 0 TO THESE SUMMARY ELEMENTS */
+  .summary-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex-shrink: 0; }
   .summary-stat { background: #fff; border-radius: 12px; border: 1px solid #dde8df; padding: 12px 14px; text-align: center; }
   .summary-stat-num { font-size: 26px; font-weight: 500; color: var(--green-dark); line-height: 1; }
   .summary-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
   .summary-section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-  .summary-menu-table { background: #fff; border-radius: 12px; border: 1px solid #dde8df; overflow: hidden; }
+  .summary-menu-table { background: #fff; border-radius: 12px; border: 1px solid #dde8df; overflow: hidden; flex-shrink: 0; }
   .smt-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #f0f4f1; }
   .smt-row:last-child { border-bottom: none; }
   .smt-icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
@@ -184,7 +184,7 @@
   .smt-name { font-size: 13px; font-weight: 500; }
   .smt-variants { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
   .smt-qty { font-size: 15px; font-weight: 500; color: var(--green-dark); background: var(--green-pale); border-radius: 8px; padding: 3px 10px; min-width: 36px; text-align: center; }
-  .summary-cust-list { display: flex; flex-direction: column; gap: 6px; }
+  .summary-cust-list { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
   .summary-cust-row { background: #fff; border-radius: 10px; border: 1px solid #dde8df; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
   .scr-avatar { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; }
   .scr-label { font-size: 13px; font-weight: 500; flex: 1; }
@@ -243,13 +243,11 @@
   <div class="queue-panel">
     <div class="queue-top">
       <div class="queue-top-title">📋 Packing Queue</div>
-      <button class="btn-clear" onclick="clearDone()">Clear done</button>
     </div>
     <div class="queue-list" id="queue-list"></div>
   </div>
 </div>
 
-<!-- NAME INPUT MODAL -->
 <div class="name-modal-backdrop" id="name-modal-backdrop" onclick="closeNameModalBackdrop(event)">
   <div class="name-modal">
     <div class="name-modal-title">👤 New Customer</div>
@@ -265,7 +263,6 @@
   </div>
 </div>
 
-<!-- VARIANT MODAL -->
 <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalBackdrop(event)">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -284,7 +281,6 @@
   </div>
 </div>
 
-<!-- SUMMARY MODAL -->
 <div class="summary-backdrop" id="summary-backdrop" onclick="closeSummaryBackdrop(event)">
   <div class="summary-modal">
     <div class="summary-header">
@@ -674,14 +670,6 @@ function deleteItem(custId, itemId) {
 function deleteCustomer(custId) {
   state.customers = state.customers.filter(c => c.id !== custId);
   if (state.activeCustomerId === custId)
-    state.activeCustomerId = state.customers.length > 0 ? state.customers[0].id : null;
-  updateActiveBar();
-  saveAndRender();
-}
-function clearDone() {
-  state.customers.forEach(c => { c.items = c.items.filter(i => !i.done); });
-  state.customers = state.customers.filter(c => c.items.length > 0);
-  if (!state.customers.find(c => c.id === state.activeCustomerId))
     state.activeCustomerId = state.customers.length > 0 ? state.customers[0].id : null;
   updateActiveBar();
   saveAndRender();
